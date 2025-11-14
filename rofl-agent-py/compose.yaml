@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  rofl-agent:
+    image: docker.io/co3devs/rofl-agent-py:latest
+
+    environment:
+      # All configuration injected from ROFL secrets
+      # These variable names match what's in config.py
+
+      # Contract configuration (ROFL secret)
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS}
+
+      # Wallet configuration (ROFL secret)
+      - AGENT_PRIVATE_KEY=${AGENT_PRIVATE_KEY}
+
+      # API keys (ROFL secret)
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+
+      # RPC endpoints (ROFL secrets)
+      - WS_RPC_URL=${WS_RPC_URL}
+      - HTTP_RPC_URL=${HTTP_RPC_URL}
+
+      # Logging level
+      - LOG_LEVEL=DEBUG

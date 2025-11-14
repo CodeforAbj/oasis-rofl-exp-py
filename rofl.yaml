@@ -1,0 +1,46 @@
+name: Oasis Saphire Rofl Py
+version: 0.1.0
+tee: tdx
+kind: container
+resources:
+  memory: 512
+  cpus: 1
+  storage:
+    kind: disk-persistent
+    size: 512
+artifacts:
+  firmware: https://github.com/oasisprotocol/oasis-boot/releases/download/v0.6.2/ovmf.tdx.fd#db47100a7d6a0c1f6983be224137c3f8d7cb09b63bb1c7a5ee7829d8e994a42f
+  kernel: https://github.com/oasisprotocol/oasis-boot/releases/download/v0.6.2/stage1.bin#e5d4d654ca1fa2c388bf64b23fc6e67815893fc7cb8b7cfee253d87963f54973
+  stage2: https://github.com/oasisprotocol/oasis-boot/releases/download/v0.6.2/stage2-podman.tar.bz2#b2ea2a0ca769b6b2d64e3f0c577ee9c08f0bb81a6e33ed5b15b2a7e50ef9a09f
+  container:
+    runtime: https://github.com/oasisprotocol/oasis-sdk/releases/download/rofl-containers%2Fv0.8.2/rofl-containers#e9589c9cb68aee146a61ceefcce749ef5a391258dd26dc3037027733d883839f
+    compose: compose.yaml
+deployments:
+  default:
+    app_id: rofl1qpw9929dy6jnkpu00fzsq6haqkwkacpvtg4fe8g2
+    network: testnet
+    paratime: sapphire
+    admin: demoabj
+    trust_root:
+      height: 29336557
+      hash: 41392e216031a080c74946a886e8ece873924ac0e69cdca25d3c990b9655669b
+    policy:
+      quotes:
+        pcs:
+          tcb_validity_period: 30
+          min_tcb_evaluation_data_number: 18
+          tdx: {}
+      enclaves: []
+      endorsements:
+        - any: {}
+      fees: endorsing_node
+      max_expiration: 3
+    secrets:
+      - name: CONTRACT_ADDRESS
+        value: pGJwa1ggInGW3lMOpNpvF2qbqMn/TyVws0bVwqftL4K7Lrd/igBkbmFtZVggoUbLa757OgVYNBaB2PWTA9eALsDnqYKhqF7zMGTRAGplbm9uY2VPSr6Sp4NEX7baUJkFOXobZXZhbHVlWDxHbxt9x0xVVqRDJmPV63d1JHIsfijGGulJelDBDq95JEicUWmtqLSYgemA/MuuiV5pk981h5yvb8kArMo=
+      - name: AGENT_PRIVATE_KEY
+        value: pGJwa1ggcyMp6TXm4HzuhA64QWg2yv/vTaP5m1Qiqep0aDS7omxkbmFtZVghIz4pJlXA3CbpjhmLpknutyYXJB7yr6b9RRdlKAAP7Kg7ZW5vbmNlT7hpi8bZ3r/U7vF6D9MO8GV2YWx1ZVhUV5L2eDpWIwhtuuRG/ScOTrgIxkq0rAHerP/EnnLLGDkDh5qOLWxctf0JLBoNCoIGv6R/ZQ4Hr9119JgNXDIKtdNn3tERj6Qj3qi6dswBrqGZsLuu
+      - name: WEATHER_API_KEY
+        value: pGJwa1ggI5ZNfLTqVayW9pQyb5x8Zi4nuUL9dUaXi7XpvDhrLmFkbmFtZVgfgTI+W8UYXEL+YzlWyFKrnBoNxsTnYutq8hV4aT8ZSWVub25jZU/PDzr3s2oLQrA2YdyRgzhldmFsdWVYMvpAVcNBB9FB10fZWQcTH7QeaapBZnuD467dxRmawYZ0fMACAL0362arkKs5+T9esNMO
+      - name: HTTP_RPC_URL
+        value: pGJwa1ggaYer/IM4DV/HqDymGXKH5l2qS3h7xdjDXGtPCKevhylkbmFtZVgcfCi80J3UzNnqfx/8RKl0A1c9ATDnacXzgzPWb2Vub25jZU+4Sqry0+YT2QODV/0xkkpldmFsdWVYM7NeEnyUTHzE1ZRaJ2YqZf+sBxrf4ejtsioW2wFZ+C6w8E7RF+sS8rUjXuzRfBkbaGrmIA==

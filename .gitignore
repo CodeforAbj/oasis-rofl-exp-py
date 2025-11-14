@@ -74,6 +74,7 @@ contracts/**/cache/
 .env
 .env.*
 docker-compose.override.yml
+Dockerfile
 
 # Test / coverage
 coverage/
