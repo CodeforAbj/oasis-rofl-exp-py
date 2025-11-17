@@ -1,8 +1,11 @@
-version: '3.8'
-
 services:
   rofl-agent:
     image: docker.io/co3devs/rofl-agent-py:latest
+    restart: always
+
+    # Ensure container stays running and outputs are captured
+    stdin_open: true
+    tty: true
 
     environment:
       # All configuration injected from ROFL secrets
@@ -23,3 +26,6 @@ services:
 
       # Logging level
       - LOG_LEVEL=DEBUG
+
+      # Python unbuffered output for immediate logs
+      - PYTHONUNBUFFERED=1
