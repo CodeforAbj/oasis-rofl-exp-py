@@ -505,7 +505,20 @@ class ROFLAgent:
 
 async def main():
     """Main entry point (async)"""
+
+    # Immediate startup banner with print (bypasses logging system for visibility)
+    print("\n" + "=" * 80, flush=True)
+    print("🚀 ROFL AGENT PYTHON CONTAINER STARTED!", flush=True)
+    print("=" * 80 + "\n", flush=True)
+
     try:
+        logger.info("=" * 80)
+        logger.info("🚀 ROFL Agent Starting...")
+        logger.info(f"📋 Contract: {Config.CONTRACT_ADDRESS}")
+        logger.info(f"📋 Agent:    {Config.AGENT_ADDRESS}")
+        logger.info(f"📋 RPC:      {Config.HTTP_RPC_URL}")
+        logger.info("=" * 80)
+
         # Initialize agent (non-async setup)
         agent = ROFLAgent()
 

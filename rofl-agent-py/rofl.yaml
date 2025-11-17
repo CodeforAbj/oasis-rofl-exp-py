@@ -1,0 +1,56 @@
+name: rofl-agent-py
+version: 0.1.0
+tee: tdx
+kind: container
+resources:
+  memory: 512
+  cpus: 1
+  storage:
+    kind: disk-persistent
+    size: 512
+artifacts:
+  firmware: https://github.com/oasisprotocol/oasis-boot/releases/download/v0.6.2/ovmf.tdx.fd#db47100a7d6a0c1f6983be224137c3f8d7cb09b63bb1c7a5ee7829d8e994a42f
+  kernel: https://github.com/oasisprotocol/oasis-boot/releases/download/v0.6.2/stage1.bin#e5d4d654ca1fa2c388bf64b23fc6e67815893fc7cb8b7cfee253d87963f54973
+  stage2: https://github.com/oasisprotocol/oasis-boot/releases/download/v0.6.2/stage2-podman.tar.bz2#b2ea2a0ca769b6b2d64e3f0c577ee9c08f0bb81a6e33ed5b15b2a7e50ef9a09f
+  container:
+    runtime: https://github.com/oasisprotocol/oasis-sdk/releases/download/rofl-containers%2Fv0.8.2/rofl-containers#e9589c9cb68aee146a61ceefcce749ef5a391258dd26dc3037027733d883839f
+    compose: compose.yaml
+deployments:
+  default:
+    app_id: rofl1qzkmlnsqs8gm6nl6x9fza96rm3zwata8955zfaas
+    network: testnet
+    paratime: sapphire
+    admin: demoabj
+    oci_repository: rofl.sh/cbaf9518-a113-4d3a-a8f2-9e98ea194090:1763368498
+    trust_root:
+      height: 29376205
+      hash: 6756199e9acb120c01be586a6660b2fd51dca6c0d17f2e52206c4c69c5e980ea
+    policy:
+      quotes:
+        pcs:
+          tcb_validity_period: 30
+          min_tcb_evaluation_data_number: 18
+          tdx: {}
+      enclaves:
+        - id: brU915JOHQmyfgFYw6KJYL906QTcagAKpFPAAnT5iyEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+        - id: 3PjLQ5AcnSgcOwFZuCciPxWA7kBgMLmQy5Adabj3dOUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+      endorsements:
+        - any: {}
+      fees: endorsing_node
+      max_expiration: 3
+    secrets:
+      - name: CONTRACT_ADDRESS
+        value: pGJwa1ggpVYBbMEhD33puO3mzqjiyiCNFJT9CtRsN0Szu6Ao3CtkbmFtZVggemzrowLR1904E8fpE3OQUfJXJp1g3q3jJ4O+9f4MYm5lbm9uY2VPTlcznXREGyYcu2S0Pi2XZXZhbHVlWDrrG7XSoCe2Iv96GdgRuiBJ5zK7AIbQexASCsnhgQtYmKrSc1oAAbmKU+sAlVV1sZ9fc16JRuMwJpPX
+      - name: AGENT_PRIVATE_KEY
+        value: pGJwa1gg++wcJu3iljHly3DAILLYyPU1OZfIvMajfstO81p9oxlkbmFtZVgh9sv4CVftT6ySOk2z5DOAY8vxK/d2ogKw4wlbCs4xDXiWZW5vbmNlTyAGHuuR5IjkWCjIcQv/EmV2YWx1ZVhSDX/oLW2AwTVLH8M95Q7u7NnlVzQ5MzZEwcgI/Aqpl5U5xFBUlFEO15OfB78y3+JCD7E2JucpvrmAW03QDodytJLE52O3m79l/RTuuU6VkMSdYw==
+      - name: WEATHER_API_KEY
+        value: pGJwa1ggHQ/+RQLjqw/fqwLfJ47oTfN00r9VZW8mGqHyBwXB4BJkbmFtZVgf40QiZJ4S6vgGw3I3W4bOlx5VmsR6rUZsVFwMz+jWMGVub25jZU8sP4QrKoAajlnQHDGZkGtldmFsdWVYMJOYTf9ZoIF8gCzpe05+KvsbKgSSxNdJsFtNYMn1rCzjubCCAhHre5Lad94L4LgdrQ==
+      - name: HTTP_RPC_URL
+        value: pGJwa1ggG5Ak9vTcNmXLOfuPR4CJdAtrx1uGxWE/GYL4exQ1IwxkbmFtZVgc6c/+RPZUaSq+4h1BVVARxkVy9FbJK1Jfvf0rY2Vub25jZU/wURMQFohdPkakGnxOuPxldmFsdWVYMZ9pVw0CFCyx/No+4ZS+rXwEeR4c2NB2JM1/0FO+IZNvWTCSNNMwETugd9p3bsKx+Rg=
+      - name: WS_RPC_URL
+        value: pGJwa1gg9K8VSNve9V3sU7ZxUFsmLBssbNVtho0igUnWZASu9g1kbmFtZVgaYn1OGbkF8j2NoakEH2SLudeQOrqiTii34W9lbm9uY2VPvDvcxeQH0g7I+wo+1CX7ZXZhbHVlWDIi36Wvwwhd11YObWc1xPs4h7WtYMRTIsx2pE1e4MC+09CvFd72qOuqjGVusZDWM0k1ug==
+    machines:
+      default:
+        provider: oasis1qp2ens0hsp7gh23wajxa4hpetkdek3swyyulyrmz
+        offer: playground_short
+        id: "0000000000000416"
